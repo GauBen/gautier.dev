@@ -697,9 +697,9 @@
 
 <div class="kukaku" style:--w={grid.width}>
   <div class="toolbar">
-    <span class="timer"
-      ><span class="sr-only">Elapsed time: </span>{formatTime(elapsed)}</span
-    >
+    <span class="timer">
+      <span class="sr-only">Elapsed time: </span>{formatTime(elapsed)}
+    </span>
     <span class="progress">
       <span aria-hidden="true">{complete.length}/{total} groups</span>
       <span class="sr-only">{complete.length} of {total} groups complete</span>

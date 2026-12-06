@@ -61,9 +61,9 @@
   <Article />
   <section>
     <h2 id="comments">
-      <a href="#comments" style="margin-right: 0.5rem" title="Link to comments"
-        >#</a
-      >Comments
+      <a href="#comments" style="margin-right: 0.5rem" title="Link to comments">
+        #
+      </a>Comments
     </h2>
     <div>
       <giscus-widget
@@ -128,7 +128,7 @@
     .date {
       margin-top: 0;
       font-size: 1.5em;
-      font-weight: lighter;
+      font-weight: 200;
       opacity: 0.75;
     }
   }

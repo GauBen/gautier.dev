@@ -19,10 +19,10 @@
   </p>
   <p class="colophon">
     Set in
-    <a href="https://github.com/somefreefonts/techna-sans" class="techna"
-      >Techna Sans</a
-    >,
-    <a href="https://github.com/sursly/scoutie">Scoutie Sans</a>
+    <a href="https://github.com/somefreefonts/techna-sans" class="techna">
+      Techna Sans
+    </a>,
+    <a href="https://github.com/IBM/plex">IBM Plex Sans</a>
     and <a href="https://github.com/0xType/0xProto" class="proto">0xProto</a>
   </p>
   <p class="icons">

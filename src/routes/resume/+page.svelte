@@ -29,9 +29,9 @@
       <p>
         As first and sole Developer Advocate at Jahia, I have the opportunity to
         shape my role and I'll be forever grateful for the trust placed in me.
-        My main focus is <strong
-          >being the voice of the company to the developer community</strong
-        > and vice versa.
+        My main focus is <strong>
+          being the voice of the company to the developer community
+        </strong> and vice versa.
       </p>
       <ul>
         <li>
@@ -507,7 +507,7 @@
   mark {
     padding: 0.25em;
     font:
-      300 1rem "Scoutie Sans Variable",
+      300 1rem "IBM Plex Sans Variable",
       system-ui,
       sans-serif;
     background: linear-gradient(to bottom, #fff0 60%, #0d3c7733 61%);

@@ -14,7 +14,7 @@ on:
       up:
         description: Space-separated services to `docker compose up -d` first
         type: string
-        default: ''
+        default: ""
 
 env:
   # CT 108's SSH host key, from the Proxmox host:

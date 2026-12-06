@@ -100,9 +100,10 @@
         ? ""
         : k === grid.groupSize - 1
           ? " and "
-          : ", "}{#if symbols}<span class="symbol"
-          ><Glyph {digit} /> {glyphName(digit)}</span
-        >{:else}{digit}{/if}{/each}
+          : ", "}{#if symbols}<span class="symbol">
+          <Glyph {digit} />
+          {glyphName(digit)}
+        </span>{:else}{digit}{/if}{/each}
     exactly once. Hatched cells are holes and belong to no group.
   </p>
   <p class="hint">
@@ -151,8 +152,9 @@
       Level
       <select bind:value={difficulty}>
         {#each DIFFICULTIES as [value, name] (value)}
-          <option {value} disabled={!available(groupSize, value)}>{name}</option
-          >
+          <option {value} disabled={!available(groupSize, value)}>
+            {name}
+          </option>
         {/each}
       </select>
     </label>

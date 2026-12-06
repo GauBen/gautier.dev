@@ -62,12 +62,12 @@
     <span></span>
     <span></span>
     <span style="text-align: start">Keyword</span>
-    <span style:font-weight={orderBy == "matches" ? "bold" : "inherit"}
-      >Matches</span
-    >
+    <span style:font-weight={orderBy == "matches" ? "bold" : "inherit"}>
+      Matches
+    </span>
     <span style:font-weight={orderBy == "highest" ? "bold" : "inherit"}>
-      Highest</span
-    >
+      Highest
+    </span>
     <span style:font-weight={orderBy == "sum" ? "bold" : "inherit"}>Sum</span>
   </header>
   {#each page as { index, keyword, matches, highest, sum, articles } (keyword)}
