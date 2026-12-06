@@ -1,4 +1,4 @@
-<!-- Rendered to HTML, then to PNG by Takumi; see og.png/+server.ts -->
+<!-- Rendered to PNG by Takumi, needs embedded CSS -->
 <svelte:options css="injected" />
 
 <script module lang="ts">
@@ -6,7 +6,7 @@
   import { tokenize } from "#lib/prism.js";
   import type { TokenStream } from "prismjs";
   import favicon from "/static/favicon.svg?inline";
-  import { formatDate } from "../../date.js";
+  import { formatDate } from "#lib/date.js";
 
   interface Token {
     str: string;
@@ -87,11 +87,15 @@
   let {
     frontmatter,
     date,
-  }: { frontmatter: Article["frontmatter"]; date: Temporal.PlainDate | null } =
-    $props();
+    banner,
+  }: {
+    frontmatter: Article["frontmatter"];
+    date?: string;
+    banner?: string;
+  } = $props();
 
   const lines = $derived(
-    frontmatter.snippet
+    frontmatter.snippet && !banner
       ? toLines(
           tokenize(frontmatter.snippet.code.trim(), frontmatter.snippet.lang),
         )
@@ -104,7 +108,9 @@
     <img src={favicon} width="96" height="96" alt="" />
     <span class="brand">gautier.dev</span>
   </header>
-  {#if lines.length > 0}
+  {#if banner}
+    <img class="banner" src={banner} alt="" />
+  {:else if lines.length > 0}
     <div class="snippet">
       <div class="code">
         {#each lines as line, i (i)}
@@ -117,12 +123,12 @@
       </div>
     </div>
   {/if}
-  <footer class:full={lines.length === 0}>
+  <footer class:full={!banner && lines.length === 0}>
     <div class="title">{frontmatter.title}</div>
-    <div class="date">
-      {date ? formatDate(date) : "Unpublished draft"}
-    </div>
-    {#if lines.length === 0 && frontmatter.description}
+    {#if date !== undefined}
+      <div class="date">{date}</div>
+    {/if}
+    {#if !banner && lines.length === 0 && frontmatter.description}
       <div class="description">
         {#each [frontmatter.description].flat() as paragraph (paragraph)}
           <p>{paragraph}</p>
@@ -151,7 +157,7 @@
     box-shadow: 0 4px 6px rgb(0 0 0 / 10%);
   }
 
-  img {
+  header img {
     border: 1px solid black;
     border-radius: 999px;
   }
@@ -159,6 +165,14 @@
   .brand {
     font-family: "Techna Sans", sans-serif;
     font-size: 64px;
+  }
+
+  .banner {
+    z-index: 1;
+    flex: 1;
+    min-height: 0;
+    object-fit: cover;
+    box-shadow: 0 4px 6px rgb(0 0 0 / 10%);
   }
 
   .snippet {

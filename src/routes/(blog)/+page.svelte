@@ -6,7 +6,7 @@
   import { page } from "$app/state";
   import Chats from "@iconify-svelte/ph/chats-circle-duotone";
   import Heart from "@iconify-svelte/ph/heart-duotone";
-  import { formatDate } from "./date.js";
+  import { formatDate } from "#lib/date.js";
   import external from "./external.json";
   import {
     getFreshInteractions,
