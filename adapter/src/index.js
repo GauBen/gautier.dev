@@ -12,8 +12,6 @@ import { basename, join } from "node:path";
 import prettyBytes from "pretty-bytes";
 import * as rolldown from "rolldown";
 
-const runtime = join(import.meta.dirname, "..", "runtime");
-
 /**
  * Returns all files under a directory recursively.
  *
@@ -67,12 +65,9 @@ export default function adapter({
       await node({ ...options, out: `${cwd}/adapter-node` }).adapt(builder);
 
       await rolldown.build({
-        input: join(runtime, "index.ts"),
+        input: `${cwd}/adapter-node/index.js`,
         cwd,
         platform: "node",
-        resolve: {
-          alias: { "virtual:entry": `${cwd}/adapter-node/index.js` },
-        },
         output: {
           codeSplitting: false,
           file: "bundle.js",
