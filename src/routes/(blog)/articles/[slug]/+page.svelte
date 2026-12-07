@@ -1,9 +1,12 @@
 <script lang="ts">
   import { articles } from "#lib/articles.js";
-  import Header from "#lib/Header.svelte";
-  import { resolve } from "$app/paths";
-  import { error } from "@sveltejs/kit";
   import { formatDate } from "#lib/date.js";
+  import Header from "#lib/Header.svelte";
+  import { ogExtras } from "#lib/og.js";
+  import { resolve } from "$app/paths";
+  import { page } from "$app/state";
+  import { error } from "@sveltejs/kit";
+  import { untrack } from "svelte";
   import { getSnippet } from "../../remote.js";
 
   const { params } = $props();
@@ -16,6 +19,15 @@
   const { load, date } = $derived(article);
   const { frontmatter, banner, default: Article } = $derived(await load());
   const { title, snippet } = $derived(frontmatter);
+
+  ogExtras.set(
+    page.url.pathname,
+    untrack(() => ({
+      date: date ? formatDate(date) : "Unpublished draft",
+      banner: banner?.img.src,
+      snippet,
+    })),
+  );
 
   $effect(() => {
     import("giscus");

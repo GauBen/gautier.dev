@@ -1,12 +1,11 @@
 <script lang="ts">
   import "#assets/markdown-content.css";
   import Head from "#lib/Head.svelte";
-  import type { ComponentProps, Snippet } from "svelte";
+  import type { OgHead } from "#lib/og.ts";
+  import type { Snippet } from "svelte";
 
-  const {
-    frontmatter,
-    children,
-  }: { frontmatter: ComponentProps<typeof Head>; children: Snippet } = $props();
+  const { frontmatter, children }: { frontmatter: OgHead; children: Snippet } =
+    $props();
 </script>
 
 <Head {...frontmatter} />

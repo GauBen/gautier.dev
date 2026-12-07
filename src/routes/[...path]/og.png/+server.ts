@@ -1,44 +1,28 @@
+import { ogExtras, ogHeads } from "#lib/og.ts";
 import { renderOgCard } from "#lib/server/og/index.ts";
 import { error } from "@sveltejs/kit";
 
-// The crawler follows `og:image` meta tags emitted by Head.svelte, no need to
-// list entries. Non-prerendered pages get their card rendered on demand.
-export const prerender = "auto";
+// The crawler reaches this route through the `og:image` meta tag of a page,
+// once that page has been prerendered and its card props registered
+export const prerender = true;
 
-const entities: Record<string, string> = {
-  amp: "&",
-  lt: "<",
-  gt: ">",
-  quot: '"',
-  apos: "'",
-};
-const decode = (str: string) =>
-  str.replace(/&(?:#(\d+)|#x([\da-f]+)|(\w+));/gi, (match, dec, hex, name) =>
-    dec
-      ? String.fromCodePoint(Number(dec))
-      : hex
-        ? String.fromCodePoint(Number.parseInt(hex, 16))
-        : (entities[name] ?? match),
+export const GET = async ({ url, fetch }) => {
+  // Encoded like the `page.url.pathname` keys, unlike `params.path`
+  const pathname = url.pathname.slice(0, -"/og.png".length) || "/";
+  const head = ogHeads.get(pathname);
+  if (!head) error(404, "Page not found");
+  const extras = ogExtras.get(pathname);
+
+  return renderOgCard(
+    { head, extras },
+    // Takumi does not fetch relative URLs, give it the bytes directly
+    extras?.banner
+      ? [
+          {
+            src: extras.banner,
+            data: await fetch(extras.banner).then((res) => res.arrayBuffer()),
+          },
+        ]
+      : undefined,
   );
-
-/** Reads `<meta property="..." content="...">` from an HTML document. */
-const getMeta = (html: string, property: string) => {
-  const match = html.match(
-    new RegExp(`<meta property="${property}" content="([^"]*)"`),
-  );
-  return match ? decode(match[1]) : undefined;
-};
-
-/** Open graph card of any page, built from the meta tags of the page. */
-export const GET = async ({ params, fetch }) => {
-  const response = await fetch(`/${params.path}`);
-  if (!response.ok) error(404, "Page not found");
-  const html = await response.text();
-
-  return renderOgCard({
-    frontmatter: {
-      title: getMeta(html, "og:title") ?? "gautier.dev",
-      description: getMeta(html, "og:description"),
-    },
-  });
 };

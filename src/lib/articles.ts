@@ -1,11 +1,13 @@
 import type { Component } from "svelte";
+import type { OgHead } from "./og.ts";
+
+export interface Snippet {
+  code: string;
+  lang: string;
+}
 
 export interface Article {
-  frontmatter: {
-    title: string;
-    description?: string | string[];
-    snippet?: { code: string; lang: string };
-  };
+  frontmatter: OgHead & { snippet?: Snippet };
   banner?: { img: { src: string; w: number; h: number } }; // ?enhanced format
   default: Component;
 }

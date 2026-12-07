@@ -1,20 +1,23 @@
 <script lang="ts">
   import { page } from "$app/state";
+  import { untrack } from "svelte";
+  import { ogHeads, type OgHead } from "./og.js";
 
-  const { title, description }: { title?: string; description?: string } =
-    $props();
+  const { title, description }: OgHead = $props();
+
+  ogHeads.set(
+    page.url.pathname,
+    untrack(() => ({ title, description })),
+  );
 </script>
 
 <svelte:head>
-  {#if title}
-    <title>{title} – gautier.dev</title>
-    <meta property="og:title" content={title} />
-  {/if}
+  <title>{title} – gautier.dev</title>
+  <meta property="og:title" content={title} />
   {#if description}
     <meta name="description" content={description} />
     <meta property="og:description" content={description} />
   {/if}
-  <!-- Served by routes/[...path]/og.png, or a more specific og.png route -->
   <meta
     property="og:image"
     content={new URL(

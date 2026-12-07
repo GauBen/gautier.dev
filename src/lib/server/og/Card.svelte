@@ -2,11 +2,10 @@
 <svelte:options css="injected" />
 
 <script module lang="ts">
-  import type { Article } from "#lib/articles.js";
+  import type { OgExtras, OgHead } from "#lib/og.js";
   import { tokenize } from "#lib/prism.js";
   import type { TokenStream } from "prismjs";
   import favicon from "/static/favicon.svg?inline";
-  import { formatDate } from "#lib/date.js";
 
   interface Token {
     str: string;
@@ -84,21 +83,13 @@
 </script>
 
 <script lang="ts">
-  let {
-    frontmatter,
-    date,
-    banner,
-  }: {
-    frontmatter: Article["frontmatter"];
-    date?: string;
-    banner?: string;
-  } = $props();
+  const { head, extras }: { head: OgHead; extras?: OgExtras } = $props();
+  const { title, description } = $derived(head);
+  const { date, banner, snippet } = $derived(extras ?? {});
 
   const lines = $derived(
-    frontmatter.snippet && !banner
-      ? toLines(
-          tokenize(frontmatter.snippet.code.trim(), frontmatter.snippet.lang),
-        )
+    snippet && !banner
+      ? toLines(tokenize(snippet.code.trim(), snippet.lang))
       : [],
   );
 </script>
@@ -124,16 +115,12 @@
     </div>
   {/if}
   <footer class:full={!banner && lines.length === 0}>
-    <div class="title">{frontmatter.title}</div>
+    <div class="title">{title}</div>
     {#if date !== undefined}
       <div class="date">{date}</div>
     {/if}
-    {#if !banner && lines.length === 0 && frontmatter.description}
-      <div class="description">
-        {#each [frontmatter.description].flat() as paragraph (paragraph)}
-          <p>{paragraph}</p>
-        {/each}
-      </div>
+    {#if !banner && lines.length === 0 && description}
+      <div class="description">{description}</div>
     {/if}
   </footer>
 </div>
@@ -243,9 +230,5 @@
     font-size: 32px;
     font-weight: 400;
     text-wrap: balance;
-  }
-
-  p {
-    margin: 0;
   }
 </style>

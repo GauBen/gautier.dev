@@ -1,12 +1,13 @@
 <script lang="ts">
   import Card from "#lib/Card.svelte";
+  import { formatDate } from "#lib/date.js";
   import Head from "#lib/Head.svelte";
   import Header from "#lib/Header.svelte";
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
   import Chats from "@iconify-svelte/ph/chats-circle-duotone";
   import Heart from "@iconify-svelte/ph/heart-duotone";
-  import { formatDate } from "#lib/date.js";
+  import type { PageData } from "./$types.js";
   import external from "./external.json";
   import {
     getFreshInteractions,
@@ -20,7 +21,9 @@
 
   const { data } = $props();
 
-  let articles = $derived(data.articles);
+  let articles = $derived<
+    PageData["articles"] & Array<{ extracts?: string[] }>
+  >(data.articles);
   let q = $state<string>();
   let autocomplete = $state<string[]>();
   $effect(() => {
@@ -41,7 +44,7 @@
       articles = q
         ? searchResults.results.map(({ slug, highlightedExtracts }) => ({
             ...map.get(slug)!,
-            description: highlightedExtracts,
+            extracts: highlightedExtracts,
           }))
         : data.articles;
     });
@@ -84,7 +87,7 @@
 
   <SearchBar {q} {autocomplete} />
 
-  {#each articles as { slug, banner, title, description, date, snippet } (slug)}
+  {#each articles as { slug, banner, title, description, extracts, date, snippet } (slug)}
     <Card>
       {#snippet header()}
         {#if banner}
@@ -96,8 +99,8 @@
       <h2>
         <a href={resolve(`articles/${slug}`)}>{title}</a>
       </h2>
-      {#if Array.isArray(description)}
-        {#each description as line (line)}
+      {#if extracts}
+        {#each extracts as line (line)}
           {const rendered = escape(line)
             .replaceAll(/\[hl\](.+?)\[\/hl\]/g, "<mark>$1</mark>")
             .replaceAll("\n", "<br />")}
